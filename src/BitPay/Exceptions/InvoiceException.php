@@ -12,8 +12,9 @@ class InvoiceException extends BitPayException
      * Construct the InvoiceException.
      *
      * @param string $message [optional] The Exception message to throw.
+     * @param int $code [optional] The Exception code to throw.
      */
-    public function __construct($message = "", $code = 102)
+    public function __construct($message = "", $code = 101)
     {
 
         $message = $this->bitPayCode.": ".$this->bitPayMessage."-> ".$message;
