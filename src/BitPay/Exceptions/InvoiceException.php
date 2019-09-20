@@ -5,7 +5,7 @@ namespace BitPay\Exceptions;
 
 class InvoiceException extends BitPayException
 {
-    private $bitPayMessage = "An unexpected error occured while trying to manage the invoice";
+    private $bitPayMessage = "An unexpected error occurred while trying to manage the invoice";
     private $bitPayCode    = "BITPAY-INVOICE-GENERIC";
 
     /**
