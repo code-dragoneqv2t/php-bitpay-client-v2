@@ -14,9 +14,6 @@ use BitPaySDK\Model\Currency;
  */
 class PayoutBatch
 {
-    const MethodVwap24 = "vwap_24hr";
-
-    protected $_guid  = "";
     protected $_token = "";
 
     protected $_amount       = 0.0;
@@ -32,7 +29,7 @@ class PayoutBatch
     protected $_recipientId = "";
     protected $_shopperId = "";
     protected $_label = "";
-    protected $_pricingMethod     = self::MethodVwap24;
+    protected $_message = "";
 
     protected $_id;
     protected $_account;
@@ -51,21 +48,16 @@ class PayoutBatch
      * Constructor, create an instruction-full request PayoutBatch object.
      *
      * @param $currency          string The three digit currency string for the PayoutBatch to use.
-     * @param $effectiveDate     string Date when request is effective. Note that the time of day will
-     *                           automatically be set to 09:00:00.000 UTC time for the given day. Only
-     *                           requests submitted before 09:00:00.000 UTC are guaranteed to be processed
-     *                           on the same day.
      * @param $ledgerCurrency    string Ledger currency code set for the payout request (ISO 4217 3-character
      *                           currency code), it indicates on which ledger the payout request will be
      *                           recorded. If not provided in the request, this parameter will be set by
      *                           default to the active ledger currency on your account, e.g. your settlement
      *                           currency.
      * @param array|null $instructions
-     */ // TODO: $effectiveDate and $instructions will be deprecated in v6.0
-    public function __construct(string $currency = "EUR", string $effectiveDate = null, array $instructions = null, string $ledgerCurrency = null)
+     */
+    public function __construct(string $currency = null, array $instructions = null, string $ledgerCurrency = null)
     {
         $this->_currency = $currency;
-        $this->_effectiveDate = $effectiveDate;
         $this->_instructions = $instructions;
         $this->_ledgerCurrency = $ledgerCurrency;
         $this->_computeAndSetAmount();
@@ -91,16 +83,6 @@ class PayoutBatch
 
     // API fields
     //
-
-    public function getGuid()
-    {
-        return $this->_guid;
-    }
-
-    public function setGuid(string $guid)
-    {
-        $this->_guid = $guid;
-    }
 
     public function getToken()
     {
@@ -262,14 +244,14 @@ class PayoutBatch
         $this->_label = $label;
     }
 
-    public function getPricingMethod()
+    public function getMessage()
     {
-        return $this->_pricingMethod;
+        return $this->_message;
     }
 
-    public function setPricingMethod(string $pricingMethod)
+    public function setMessage(string $message)
     {
-        $this->_pricingMethod = $pricingMethod;
+        $this->_message = $message;
     }
 
     // Response fields
@@ -398,7 +380,6 @@ class PayoutBatch
     public function toArray()
     {
         $elements = [
-            'guid'              => $this->getGuid(),
             'token'             => $this->getToken(),
             'amount'            => $this->getAmount(),
             'currency'          => $this->getCurrency(),
@@ -412,7 +393,7 @@ class PayoutBatch
             'recipientId'       => $this->getRecipientId(),
             'shopperId'         => $this->getShopperId(),
             'label'             => $this->getLabel(),
-            'pricingMethod'     => $this->getPricingMethod(),
+            'message'           => $this->getMessage(),
             'id'                => $this->getId(),
             'account'           => $this->getAccount(),
             'supportPhone'      => $this->getSupportPhone(),

@@ -6,8 +6,8 @@ namespace BitPaySDK\Exceptions;
 
 class PayoutCreationException extends BitPayException
 {
-    private $bitPayMessage = "Failed to create payout batch";
-    private $bitPayCode    = "BITPAY-PAYOUT-BATCH-SUBMIT";
+    private $bitPayMessage = "Failed to create payout";
+    private $bitPayCode    = "BITPAY-PAYOUT-SUBMIT";
 
     /**
      * Construct the PayoutCreationException.
