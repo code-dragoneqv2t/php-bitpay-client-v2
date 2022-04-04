@@ -7,7 +7,7 @@ use Exception;
 
 class RefundCancellationException extends RefundException
 {
-    private $bitPayMessage = "Failed to cancel refund batch";
+    private $bitPayMessage = "Failed to cancel refund object";
     private $bitPayCode    = "BITPAY-REFUND-CANCEL";
     protected $apiCode;
 
@@ -18,7 +18,7 @@ class RefundCancellationException extends RefundException
      * @param int    $code    [optional] The Exception code to throw.
      * @param string $apiCode [optional] The API Exception code to throw.
      */
-    public function __construct($message = "", $code = 164, Exception $previous=NULL, $apiCode = "000000")
+    public function __construct($message = "", $code = 165, Exception $previous=NULL, $apiCode = "000000")
     {
         $message = $this->bitPayCode.": ".$this->bitPayMessage."-> ".$message;
         $this->apiCode = $apiCode;
