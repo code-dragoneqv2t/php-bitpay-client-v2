@@ -12,7 +12,7 @@ class BillExceptionTest extends TestCase
   {
     $exception = $this->createClassObject();
     
-    $this->assertEquals(null, $exception->getApiCode());
+    $this->assertEquals('000000', $exception->getApiCode());
   }
 
   public function testInstanceOf()
@@ -38,17 +38,17 @@ class BillExceptionTest extends TestCase
     $this->assertEquals(111, $exception->getCode());
   }
 
-  // public function testGetApiCode()
-  // {
-  //   $exception = new BillException(
-  //     'My test message',
-  //     111,
-  //     null,
-  //     'CUSTOM-API-CODE'
-  //   );
+  public function testGetApiCode()
+  {
+    $exception = new BillException(
+      'My test message',
+      111,
+      null,
+      'CUSTOM-API-CODE'
+    );
 
-  //   $this->assertEquals('CUSTOM-API-CODE', $exception->getApiCode());
-  // }
+    $this->assertEquals('CUSTOM-API-CODE', $exception->getApiCode());
+  }
 
   private function createClassObject()
   {
